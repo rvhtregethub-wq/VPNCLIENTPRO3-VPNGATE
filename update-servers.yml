@@ -3,7 +3,7 @@ name: Update VPN Gate servers
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '*/5 * * * *'
   push:
     branches: [main]
     paths:
