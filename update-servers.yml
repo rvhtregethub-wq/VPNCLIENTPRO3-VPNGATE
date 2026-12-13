@@ -35,3 +35,4 @@ jobs:
             git commit -m "Update VPN Gate server list"
             git push
           fi
+-
