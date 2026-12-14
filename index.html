@@ -3,702 +3,361 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d19">
 <title>VPNCLIENTPRO3 | VPN Gate</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-background:#080d19;
-color:#edf4ff;
-font-family:Tahoma,Arial,sans-serif
-}
-a{color:#32d6ff;text-decoration:none}
-.wrap{max-width:1100px;margin:auto;padding:15px}
-header{text-align:center;padding:25px 10px}
-h1{font-size:27px;margin:10px}
-.brand{color:#32d6ff;font-weight:bold}
-.panel{
-background:#111a2b;
-border:1px solid #25334d;
-border-radius:16px;
-padding:15px;
-margin:14px 0
-}
-button,input,select{
-font:inherit;
-color:#fff;
-background:#17243a;
-border:1px solid #344765;
-border-radius:10px;
-padding:10px
-}
-button{cursor:pointer}
-button:hover{border-color:#32d6ff}
-.primary,.tab.active{
-background:linear-gradient(90deg,#087eaa,#375bd8);
-border-color:transparent
-}
-.credentials{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:10px
-}
-.credential{
-background:#0a1322;
-border:1px solid #293b58;
-border-radius:12px;
-padding:12px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:8px
-}
-.credential b{
-color:#32d6ff;
-direction:ltr;
-font-size:18px
-}
-.tabs{display:flex;gap:10px}
-.tab{flex:1}
-.stats{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:9px
-}
-.stat{
-background:#0a1322;
-border:1px solid #25334d;
-border-radius:12px;
-padding:12px;
-text-align:center
-}
-.stat strong{
-display:block;
-color:#32d6ff;
-font-size:20px;
-margin-top:5px
-}
-.controls{
-display:grid;
-grid-template-columns:2fr 1fr 1fr;
-gap:9px;
-margin-top:12px
-}
-.controls input,.controls select{width:100%;min-width:0}
-.actions,.server-actions{
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-margin-top:12px
-}
-.server{
-background:#0b1526;
-border:1px solid #263852;
-border-radius:15px;
-padding:14px;
-margin:11px 0
-}
-.server-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-flex-wrap:wrap
-}
-.server h3{margin:0;font-size:16px}
-.tag{
-font-size:11px;
-padding:6px 9px;
-border-radius:20px;
-background:#16344a;
-color:#71ddff
-}
-.details{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:8px;
-margin-top:12px
-}
-.detail{
-background:#111f34;
-padding:9px;
-border-radius:9px;
-min-width:0
-}
-.detail small{
-display:block;
-color:#9aabc5;
-margin-bottom:5px
-}
-.detail code{
-direction:ltr;
-display:block;
-overflow-wrap:anywhere;
-color:#d9e8ff
-}
-.detail button{
-width:100%;
-margin-top:7px;
-padding:7px;
-font-size:12px
-}
-.hint{
-color:#9aabc5;
-font-size:12px;
-line-height:2
-}
-.empty{
-text-align:center;
-color:#9aabc5;
-padding:30px
-}
-.footer{
-text-align:center;
-padding:25px;
-color:#9aabc5
-}
-#toast{
-position:fixed;
-bottom:18px;
-left:50%;
-transform:translateX(-50%);
-background:#173c36;
-color:#b8ffe5;
-padding:11px 17px;
-border-radius:12px;
-display:none;
-z-index:99
-}
-@media(max-width:650px){
-.wrap{padding:10px}
-.stats{grid-template-columns:repeat(2,1fr)}
-.controls{grid-template-columns:1fr}
-.details{grid-template-columns:repeat(2,minmax(0,1fr))}
-.credentials{grid-template-columns:1fr}
-}
+body{margin:0;background:#080d19;color:#eaf2ff;font-family:Tahoma,Arial,sans-serif}
+header{text-align:center;padding:28px 12px;background:linear-gradient(135deg,#101d39,#11102b);border-bottom:1px solid #263d68}
+.logo{font-size:27px;font-weight:bold;color:#55d9ff;text-shadow:0 0 18px #168cff}
+.subtitle{color:#aabbd6;font-size:13px;margin:12px}
+.channel{display:inline-block;color:#fff;background:#142b4c;border:1px solid #258dce;border-radius:20px;padding:8px 18px;text-decoration:none}
+.container{max-width:1050px;margin:auto;padding:16px}
+.panel{background:#101a2d;border:1px solid #263b60;border-radius:15px;padding:15px;margin-bottom:15px}
+.status{display:flex;align-items:center;gap:9px;color:#b9c9df;font-size:13px;flex-wrap:wrap}
+.pulse-dot{width:9px;height:9px;background:#25e59a;border-radius:50%;box-shadow:0 0 12px #25e59a}
+.pulse-dot.loading{background:#ffbf47;box-shadow:0 0 10px #ffbf47}
+.pulse-dot.error{background:#ff526b;box-shadow:0 0 10px #ff526b}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:15px}
+input,select,button{font-family:inherit}
+input,select{width:100%;padding:12px;border-radius:9px;border:1px solid #344d72;background:#0b1425;color:white;outline:none}
+button{border:0;border-radius:9px;padding:11px 14px;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.5;cursor:not-allowed}
+.refresh{background:#087ed0;color:white}
+.copyall{background:#174c85;color:white}
+.count{color:#65d5ff;font-size:13px;margin:16px 3px}
+#serversGrid{display:grid;gap:12px}
+.srv-card{background:linear-gradient(120deg,#111e34,#101729);border:1px solid #29466c;border-radius:14px;padding:15px;box-shadow:0 5px 20px #0003}
+.srv-main{display:flex;gap:12px;align-items:flex-start}
+.srv-flag{font-size:30px}
+.srv-info{min-width:0;flex:1}
+.srv-title-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.srv-country{font-weight:bold;color:#fff}
+.srv-host{font-size:11px;color:#91a9c8;overflow-wrap:anywhere}
+.status-dot-green{width:8px;height:8px;background:#20e49b;border-radius:50%}
+.srv-ip-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.srv-ip-port{direction:ltr;color:#60d7ff;font-weight:bold}
+.badge{font-size:10px;padding:4px 8px;border-radius:20px;background:#173c60;color:#80d9ff}
+.badge-open{background:#263c2d;color:#81f0a8}
+.srv-stats{display:flex;gap:12px;flex-wrap:wrap;color:#a8bad4;font-size:11px}
+.srv-stats strong{color:#fff}
+.srv-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.srv-actions button{flex:1;min-width:90px}
+.btn-copy{background:#183c66;color:white}
+.btn-ovpn{background:#087c68;color:white}
+.empty-box{text-align:center;padding:35px;color:#a9bdd8;background:#101a2d;border-radius:12px}
+footer{text-align:center;color:#7187a6;font-size:12px;padding:25px}
+footer a{color:#50caff;text-decoration:none}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#087c68;color:white;padding:12px 20px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:5}
+#toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
-
 <body>
-<div class="wrap">
 
 <header>
-<div class="brand">🚀 VPNCLIENTPRO3</div>
-<h1>سرورهای VPN Gate</h1>
-<p>لیست سرورهای عمومی VPN Gate</p>
-<a href="https://t.me/vpnclientpro3" target="_blank">
-📢 @vpnclientpro3
-</a>
+ <div class="logo">🚀 VPNCLIENTPRO3</div>
+ <div class="subtitle">🌍 فهرست سرورهای عمومی VPN Gate</div>
+ <a class="channel" href="https://t.me/vpnclientpro3" target="_blank">@vpnclientpro3</a>
 </header>
 
-<!-- SSTP LOGIN -->
-<section class="panel">
-<h3>🔐 اطلاعات ورود SSTP</h3>
+<main class="container">
+ <section class="panel">
+  <div class="status">
+   <span id="statusDot" class="pulse-dot loading"></span>
+   <span id="statusText">در حال اتصال...</span>
+  </div>
+  <div class="controls">
+   <button id="refreshBtn" class="refresh">🔄 بروزرسانی</button>
+   <button id="copyAllBtn" class="copyall">📋 کپی همه سرورها</button>
+   <input id="searchInput" placeholder="🔎 جستجوی کشور، IP یا هاست">
+   <select id="countryFilter">
+    <option value="ALL">🌍 همه کشورها</option>
+   </select>
+   <select id="sortSelect">
+    <option value="score">مرتب‌سازی: امتیاز</option>
+    <option value="speed">بیشترین سرعت</option>
+    <option value="ping">کمترین پینگ</option>
+    <option value="sessions">تعداد کاربران</option>
+   </select>
+   <select id="autoRefreshSelect">
+    <option value="0">بروزرسانی خودکار: خاموش</option>
+    <option value="180">هر ۳ دقیقه</option>
+    <option value="300">هر ۵ دقیقه</option>
+    <option value="600">هر ۱۰ دقیقه</option>
+   </select>
+  </div>
+  <div id="lastUpdateLabel" class="count">آخرین بروزرسانی: —</div>
+ </section>
 
-<div class="credentials">
+ <div id="countLabel" class="count">در انتظار دریافت سرورها...</div>
+ <section id="serversGrid">
+  <div class="empty-box">در حال دریافت لیست سرورها...</div>
+ </section>
+</main>
 
-<div class="credential">
-<span>Username</span>
-<b>vpn</b>
-<button onclick="copyText('vpn','Username')">
-کپی
-</button>
-</div>
-
-<div class="credential">
-<span>Password</span>
-<b>vpn</b>
-<button onclick="copyText('vpn','Password')">
-کپی
-</button>
-</div>
-
-</div>
-
-<p class="hint">
-نام کاربری و رمز عبور نمایشی SSTP هر دو vpn هستند.
-توجه: سرورهای TCP در VPN Gate لزوماً سرویس SSTP فعال ندارند.
-</p>
-</section>
-
-<!-- TABS -->
-<section class="panel">
-<div class="tabs">
-
-<button id="tabTCP"
-class="tab active"
-onclick="setProtocol('TCP')">
-🟢 TCP_SSTP
-</button>
-
-<button id="tabUDP"
-class="tab"
-onclick="setProtocol('UDP')">
-🔵 UDP
-</button>
-
-</div>
-
-<p class="hint" id="protocolNote">
-سرورهای TCP در بخش TCP_SSTP نمایش داده می‌شوند.
-</p>
-</section>
-
-<!-- STATISTICS -->
-<section class="panel">
-
-<div class="stats">
-
-<div class="stat">
-تعداد سرورها
-<strong id="total">۰</strong>
-</div>
-
-<div class="stat">
-نمایش فعلی
-<strong id="shown">۰</strong>
-</div>
-
-<div class="stat">
-کشورها
-<strong id="countries">۰</strong>
-</div>
-
-<div class="stat">
-آخرین بروزرسانی
-<strong id="updated">—</strong>
-</div>
-
-</div>
-
-<div class="controls">
-
-<input id="search"
-placeholder="جستجوی کشور، IP یا Host..."
-oninput="renderServers()">
-
-<select id="countryFilter"
-onchange="renderServers()">
-<option value="">همه کشورها</option>
-</select>
-
-<select id="sortBy"
-onchange="renderServers()">
-<option value="score">مرتب‌سازی: امتیاز</option>
-<option value="speed">سرعت</option>
-<option value="ping">Ping</option>
-<option value="users">کاربران</option>
-</select>
-
-</div>
-
-<div class="actions">
-
-<button class="primary" onclick="loadServers()">
-↻ بروزرسانی
-</button>
-
-<button onclick="copyAllVisible()">
-کپی همه سرورها
-</button>
-
-<button onclick="downloadAllTxt()">
-دانلود TXT
-</button>
-
-</div>
-
-<p class="hint">
-اطلاعات از فایل servers.json دریافت می‌شود.
-</p>
-
-</section>
-
-<section id="serverList"></section>
-
-<footer class="footer">
-VPNCLIENTPRO3 |
-<a href="https://t.me/vpnclientpro3">
-@vpnclientpro3
-</a>
+<footer>
+ VPN Gate Server List | ساخته شده توسط <a href="https://t.me/vpnclientpro3">@vpnclientpro3</a>
 </footer>
-
-</div>
-
 <div id="toast"></div>
 
 <script>
-
 const JSON_URL="./servers.json";
-
 let allServers=[];
 let currentServers=[];
-let activeProtocol="TCP";
-
+let autoTimer=null;
 const $=id=>document.getElementById(id);
 
-const fa=n=>Number(n||0).toLocaleString("fa-IR");
-
-function toast(msg){
-const t=$("toast");
-t.textContent=msg;
-t.style.display="block";
-clearTimeout(toast.timer);
-toast.timer=setTimeout(()=>{
-t.style.display="none";
-},2200);
+function countryCodeToFlag(cc){
+ if(!cc||String(cc).length!==2)return "🌐";
+ return String.fromCodePoint(...[...String(cc).toUpperCase()].map(c=>127397+c.charCodeAt(0)));
 }
 
-async function copyText(value,label="متن"){
-try{
-await navigator.clipboard.writeText(String(value??""));
-toast("✅ "+label+" کپی شد");
-}catch(e){
-const x=document.createElement("textarea");
-x.value=String(value??"");
-document.body.appendChild(x);
-x.select();
-document.execCommand("copy");
-x.remove();
-toast("✅ "+label+" کپی شد");
-}
+function showToast(msg){
+ const t=$("toast");
+ t.textContent=msg;
+ t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),2200);
 }
 
-function setProtocol(p){
-
-activeProtocol=p;
-
-$("tabTCP").classList.toggle("active",p==="TCP");
-$("tabUDP").classList.toggle("active",p==="UDP");
-
-$("protocolNote").textContent=
-p==="TCP"
-?"نمایش سرورهای TCP در بخش TCP_SSTP."
-:"نمایش سرورهای UDP.";
-
-renderServers();
+async function copyText(text,msg){
+ try{
+  await navigator.clipboard.writeText(text);
+ }catch(e){
+  const ta=document.createElement("textarea");
+  ta.value=text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  ta.remove();
+ }
+ showToast(msg||"کپی شد");
 }
 
-async function loadServers(){
-
-try{
-
-const response=await fetch(
-JSON_URL+"?t="+Date.now(),
-{cache:"no-store"}
-);
-
-if(!response.ok) throw Error("Fetch failed");
-
-const data=await response.json();
-
-allServers=Array.isArray(data)
-?data
-:(data.servers||[]);
-
-$("updated").textContent=data.updated_at
-?new Date(data.updated_at).toLocaleString("fa-IR")
-:"—";
-
-populateCountryFilter();
-renderServers();
-
-toast("✅ سرورها بروزرسانی شدند");
-
-}catch(e){
-
-$("serverList").innerHTML=
-'<div class="panel empty">فایل servers.json دریافت نشد. ابتدا GitHub Actions را اجرا کنید.</div>';
-
-toast("خطا در دریافت اطلاعات");
-
+function escapeHtml(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
+function formatUptime(ms){
+ const sec=Math.floor((Number(ms)||0)/1000);
+ const days=Math.floor(sec/86400);
+ if(days)return days+"d";
+ const hours=Math.floor(sec/3600);
+ if(hours)return hours+"h";
+ return Math.floor(sec/60)+"m";
+}
+
+function normalizeServer(row){
+ let config="";
+ try{
+  config=atob(row.OpenVPN_ConfigData_Base64||"");
+ }catch(e){}
+ const remote=config.match(/^\s*remote\s+(\S+)\s+(\d+)/mi);
+ const proto=config.match(/^\s*proto\s+(\S+)/mi);
+ const ip=row.IP||"";
+ const host=row.HostName||"";
+ const ping=Number(row.Ping);
+ const speed=Number(row.Speed);
+ const port=remote?remote[2]:"443";
+
+ return {
+  hostName:host,ip,port,ipPort:ip+":"+port,
+  sstpHost:host?host+".opengw.net":ip,
+  proto:proto?proto[1].toUpperCase():"TCP",
+  score:Number(row.Score)||0,
+  pingNum:Number.isFinite(ping)&&ping>0?ping:9999,
+  ping:Number.isFinite(ping)&&ping>0?ping+" ms":"—",
+  speedMbps:Math.round((Number.isFinite(speed)?speed:0)/1000000),
+  countryLong:row.CountryLong||"Unknown",
+  countryShort:row.CountryShort||"",
+  flag:countryCodeToFlag(row.CountryShort),
+  numSessions:Number(row.NumVpnSessions)||0,
+  uptime:formatUptime(row.Uptime),
+  operator:row.OperatorMessage||"",
+  ovpnText:config
+ };
+}
+
+async function fetchVPNGateServers(manual=false){
+ const dot=$("statusDot");
+ const status=$("statusText");
+ const btn=$("refreshBtn");
+ dot.className="pulse-dot loading";
+ status.textContent="در حال دریافت لیست سرورها...";
+ btn.disabled=true;
+
+ try{
+  const response=await fetch(JSON_URL+"?t="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.json();
+
+  if(!Array.isArray(data.servers)||!data.servers.length)
+   throw new Error("لیست سرورها خالی است");
+
+  const parsed=data.servers.map(normalizeServer).filter(s=>s.ip);
+  if(!parsed.length)throw new Error("سرور معتبر پیدا نشد");
+
+  allServers=parsed;
+  populateCountryFilter();
+  renderServers();
+
+  dot.className="pulse-dot";
+  status.textContent="متصل — "+allServers.length+" سرور دریافت شد";
+
+  const updated=data.updated_at
+   ?new Date(data.updated_at).toLocaleString("fa-IR")
+   :new Date().toLocaleTimeString("fa-IR");
+
+  $("lastUpdateLabel").textContent="آخرین بروزرسانی: "+updated;
+  if(manual)showToast(allServers.length+" سرور دریافت شد");
+
+ }catch(error){
+  dot.className="pulse-dot error";
+  status.textContent="خطا در خواندن servers.json: "+error.message;
+  if(!allServers.length){
+   $("serversGrid").innerHTML='<div class="empty-box">دریافت سرورها ناموفق بود. وجود فایل servers.json را بررسی کنید.</div>';
+  }
+  if(manual)showToast("خطا در دریافت لیست سرورها");
+ }finally{
+  btn.disabled=false;
+ }
 }
 
 function populateCountryFilter(){
+ const select=$("countryFilter");
+ const previous=select.value;
+ const counts={};
 
-const old=$("countryFilter").value;
+ allServers.forEach(s=>{
+  if(!counts[s.countryLong])counts[s.countryLong]={flag:s.flag,count:0};
+  counts[s.countryLong].count++;
+ });
 
-const countries=[
-...new Set(allServers.map(s=>s.CountryLong||"نامشخص"))
-].sort();
+ select.innerHTML='<option value="ALL">🌍 همه کشورها ('+allServers.length+')</option>';
 
-$("countryFilter").innerHTML=
-'<option value="">همه کشورها</option>'+
-countries.map(c=>
-`<option value="${esc(c)}">${esc(c)}</option>`
-).join("");
+ Object.entries(counts).sort((a,b)=>b[1].count-a[1].count)
+ .forEach(([name,info])=>{
+  const option=document.createElement("option");
+  option.value=name;
+  option.textContent=info.flag+" "+name+" ("+info.count+")";
+  select.appendChild(option);
+ });
 
-$("countryFilter").value=
-countries.includes(old)?old:"";
-
-}
-
-function esc(s){
-
-return String(s??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c]));
-
-}
-
-function jsq(v){
-
-return String(v??"")
-.replace(/\\/g,"\\\\")
-.replace(/'/g,"\\'")
-.replace(/\n/g,"");
-
+ if([...select.options].some(o=>o.value===previous))select.value=previous;
 }
 
 function getFilteredServers(){
+ const q=$("searchInput").value.trim().toLowerCase();
+ const country=$("countryFilter").value;
+ const sort=$("sortSelect").value;
 
-const q=$("search").value.trim().toLowerCase();
-const country=$("countryFilter").value;
+ const list=allServers.filter(s=>{
+  if(country!=="ALL"&&s.countryLong!==country)return false;
+  return !q||[s.ipPort,s.hostName,s.countryLong,s.proto,s.operator]
+   .some(v=>String(v).toLowerCase().includes(q));
+ });
 
-let list=allServers.filter(s=>
-(s.proto||"TCP").toUpperCase()===activeProtocol
-);
-
-if(country){
-list=list.filter(s=>
-(s.CountryLong||"نامشخص")===country
-);
-}
-
-if(q){
-list=list.filter(s=>
-[
-s.IP,
-s.host,
-s.HostName,
-s.CountryLong,
-s.OperatorMessage
-].join(" ").toLowerCase().includes(q)
-);
-}
-
-const sort=$("sortBy").value;
-
-const field=
-sort==="speed"?"Speed":
-sort==="ping"?"Ping":
-sort==="users"?"NumVpnSessions":
-"Score";
-
-list.sort((a,b)=>
-Number(b[field]||0)-Number(a[field]||0)
-);
-
-return list;
-
-}
-
-function speed(v){
-
-const n=Number(v||0);
-
-return n
-?(n/1000000).toFixed(1)+" Mbps"
-:"—";
-
-}
-
-function card(s,i){
-
-const ip=s.IP||"";
-const host=s.host||s.HostName||ip;
-const port=s.port||"";
-const country=s.CountryLong||"نامشخص";
-
-const ipport=ip+":"+port;
-const hostport=host+":"+port;
-
-return `
-
-<article class="server">
-
-<div class="server-head">
-
-<h3>🌐 ${esc(country)} · ${esc(ip)}</h3>
-
-<span class="tag">
-${esc(s.proto)} · VPN Gate
-</span>
-
-</div>
-
-<div class="details">
-
-<div class="detail">
-<small>IP</small>
-<code>${esc(ip)}</code>
-<button onclick="copyText('${jsq(ip)}','IP')">
-کپی IP
-</button>
-</div>
-
-<div class="detail">
-<small>Host</small>
-<code>${esc(host)}</code>
-<button onclick="copyText('${jsq(host)}','Host')">
-کپی Host
-</button>
-</div>
-
-<div class="detail">
-<small>Port</small>
-<code>${esc(port)}</code>
-<button onclick="copyText('${jsq(port)}','Port')">
-کپی Port
-</button>
-</div>
-
-<div class="detail">
-<small>IP:Port</small>
-<code>${esc(ipport)}</code>
-<button onclick="copyText('${jsq(ipport)}','IP:Port')">
-کپی IP:Port
-</button>
-</div>
-
-<div class="detail">
-<small>Host:Port</small>
-<code>${esc(hostport)}</code>
-<button onclick="copyText('${jsq(hostport)}','Host:Port')">
-کپی Host:Port
-</button>
-</div>
-
-<div class="detail">
-<small>Ping / سرعت</small>
-<code>${fa(s.Ping)} ms / ${speed(s.Speed)}</code>
-</div>
-
-</div>
-
-<div class="server-actions">
-
-<button onclick="downloadOvpn(${i})">
-دانلود کانفیگ OVPN
-</button>
-
-</div>
-
-<p class="hint">
-کاربران: ${fa(s.NumVpnSessions)}
-· امتیاز: ${fa(s.Score)}
-</p>
-
-</article>
-
-`;
-
+ list.sort((a,b)=>{
+  if(sort==="speed")return b.speedMbps-a.speedMbps;
+  if(sort==="ping")return a.pingNum-b.pingNum;
+  if(sort==="sessions")return b.numSessions-a.numSessions;
+  return b.score-a.score;
+ });
+ return list;
 }
 
 function renderServers(){
+ const grid=$("serversGrid");
+ const items=getFilteredServers();
+ currentServers=items;
+ $("countLabel").textContent="تعداد سرورهای نمایش‌داده‌شده: "+items.length;
 
-currentServers=getFilteredServers();
+ if(!items.length){
+  grid.innerHTML='<div class="empty-box">سروری پیدا نشد.</div>';
+  return;
+ }
 
-$("total").textContent=fa(
-allServers.filter(s=>
-(s.proto||"TCP").toUpperCase()===activeProtocol
-).length
-);
+ grid.innerHTML="";
+ items.forEach((s,index)=>{
+  const card=document.createElement("div");
+  card.className="srv-card";
+  card.innerHTML=`
+   <div class="srv-main">
+    <div class="srv-flag">${s.flag}</div>
+    <div class="srv-info">
+     <div class="srv-title-row">
+      <span class="status-dot-green"></span>
+      <span class="srv-country">${escapeHtml(s.countryLong)}</span>
+      <span class="srv-host">[${escapeHtml(s.hostName)}]</span>
+     </div>
+     <div class="srv-ip-line">
+      <span>Server:</span>
+      <span class="srv-ip-port">${escapeHtml(s.ipPort)}</span>
+      <span class="badge">${escapeHtml(s.proto)}</span>
+      <span class="badge badge-open">OpenVPN</span>
+     </div>
+     <div class="srv-stats">
+      <span>Speed: <strong>${s.speedMbps} Mbps</strong></span>
+      <span>Uptime: <strong>${s.uptime}</strong></span>
+      <span>Users: <strong>${s.numSessions}</strong></span>
+      <span>Ping: <strong>${s.ping}</strong></span>
+      <span>Score: <strong>${s.score}</strong></span>
+     </div>
+    </div>
+   </div>
+   <div class="srv-actions">
+    <button class="btn-copy" data-action="ip">📋 IP:Port</button>
+    <button class="btn-copy" data-action="host">🌐 Host</button>
+    <button class="btn-ovpn" data-action="ovpn" ${s.ovpnText?"":"disabled"}>⬇️ .ovpn</button>
+   </div>`;
 
-$("shown").textContent=fa(currentServers.length);
-
-$("countries").textContent=fa(
-new Set(currentServers.map(s=>s.CountryLong)).size
-);
-
-$("serverList").innerHTML=currentServers.length
-?currentServers.map(card).join("")
-:'<div class="panel empty">در این بخش سروری پیدا نشد.</div>';
-
+  card.querySelector('[data-action="ip"]').onclick=()=>copyText(s.ipPort,"IP:Port کپی شد");
+  card.querySelector('[data-action="host"]').onclick=()=>copyText(s.sstpHost,"هاست کپی شد");
+  card.querySelector('[data-action="ovpn"]').onclick=()=>downloadOvpn(index);
+  grid.appendChild(card);
+ });
 }
 
-function downloadBlob(content,name){
-
-const a=document.createElement("a");
-
-const url=URL.createObjectURL(
-new Blob([content],{type:"text/plain;charset=utf-8"})
-);
-
-a.href=url;
-a.download=name;
-a.click();
-
-URL.revokeObjectURL(url);
-
-}
-
-function downloadOvpn(i){
-
-const s=currentServers[i];
-
-if(!s||!s.ovpn){
-toast("کانفیگ OVPN موجود نیست");
-return;
-}
-
-downloadBlob(
-s.ovpn,
-"VPNCLIENTPRO3-"+(s.IP||"server")+".ovpn"
-);
-
+function downloadOvpn(index){
+ const s=currentServers[index];
+ if(!s||!s.ovpnText)return;
+ const header=`# ${s.countryLong} | @vpnclientpro3 | ${s.proto}\n`;
+ const blob=new Blob([header,s.ovpnText],{type:"application/x-openvpn-profile"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=`${s.countryLong}-${s.ip}.ovpn`;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ showToast("فایل OpenVPN دانلود شد");
 }
 
 function copyAllVisible(){
-
-const text=currentServers.map(s=>
-`${s.CountryLong}
-IP: ${s.IP}
-Host: ${s.host||s.HostName}
-Port: ${s.port}
-IP:Port: ${s.IP}:${s.port}
-Host:Port: ${(s.host||s.HostName)}:${s.port}
-Protocol: ${s.proto}`
-).join("\n\n------------------\n\n");
-
-if(text) copyText(text,"همه سرورها");
-else toast("سروری وجود ندارد");
-
+ const items=getFilteredServers();
+ if(!items.length)return;
+ const text=items.map(s=>`${s.flag} ${s.countryLong} — ${s.ipPort} (${s.proto})`).join("\n");
+ copyText(text,items.length+" سرور کپی شد");
 }
 
-function downloadAllTxt(){
-
-const text=currentServers.map(s=>
-`${s.CountryLong}
-IP: ${s.IP}
-Host: ${s.host||s.HostName}
-Port: ${s.port}
-IP:Port: ${s.IP}:${s.port}
-Host:Port: ${(s.host||s.HostName)}:${s.port}
-Protocol: ${s.proto}`
-).join("\n\n------------------\n\n");
-
-downloadBlob(
-text,
-"VPNCLIENTPRO3-"+activeProtocol+".txt"
-);
-
+function setupAutoRefresh(){
+ if(autoTimer)clearInterval(autoTimer);
+ const seconds=Number($("autoRefreshSelect").value);
+ if(seconds>0)autoTimer=setInterval(()=>fetchVPNGateServers(false),seconds*1000);
 }
 
-loadServers();
+$("refreshBtn").addEventListener("click",()=>fetchVPNGateServers(true));
+$("copyAllBtn").addEventListener("click",copyAllVisible);
+$("autoRefreshSelect").addEventListener("change",setupAutoRefresh);
+$("searchInput").addEventListener("input",renderServers);
+$("countryFilter").addEventListener("change",renderServers);
+$("sortSelect").addEventListener("change",renderServers);
 
-setInterval(loadServers,300000);
-
+fetchVPNGateServers(false);
+setupAutoRefresh();
 </script>
-
 </body>
 </html>
