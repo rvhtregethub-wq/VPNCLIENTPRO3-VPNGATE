@@ -1,704 +1,146 @@
 
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d19">
-<title>VPNCLIENTPRO3 | VPN Gate</title>
+import csv
+import io
+import json
+import base64
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
 
-<style>
-*{box-sizing:border-box}
-body{
-margin:0;
-background:#080d19;
-color:#edf4ff;
-font-family:Tahoma,Arial,sans-serif
-}
-a{color:#32d6ff;text-decoration:none}
-.wrap{max-width:1100px;margin:auto;padding:15px}
-header{text-align:center;padding:25px 10px}
-h1{font-size:27px;margin:10px}
-.brand{color:#32d6ff;font-weight:bold}
-.panel{
-background:#111a2b;
-border:1px solid #25334d;
-border-radius:16px;
-padding:15px;
-margin:14px 0
-}
-button,input,select{
-font:inherit;
-color:#fff;
-background:#17243a;
-border:1px solid #344765;
-border-radius:10px;
-padding:10px
-}
-button{cursor:pointer}
-button:hover{border-color:#32d6ff}
-.primary,.tab.active{
-background:linear-gradient(90deg,#087eaa,#375bd8);
-border-color:transparent
-}
-.credentials{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:10px
-}
-.credential{
-background:#0a1322;
-border:1px solid #293b58;
-border-radius:12px;
-padding:12px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:8px
-}
-.credential b{
-color:#32d6ff;
-direction:ltr;
-font-size:18px
-}
-.tabs{display:flex;gap:10px}
-.tab{flex:1}
-.stats{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:9px
-}
-.stat{
-background:#0a1322;
-border:1px solid #25334d;
-border-radius:12px;
-padding:12px;
-text-align:center
-}
-.stat strong{
-display:block;
-color:#32d6ff;
-font-size:20px;
-margin-top:5px
-}
-.controls{
-display:grid;
-grid-template-columns:2fr 1fr 1fr;
-gap:9px;
-margin-top:12px
-}
-.controls input,.controls select{width:100%;min-width:0}
-.actions,.server-actions{
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-margin-top:12px
-}
-.server{
-background:#0b1526;
-border:1px solid #263852;
-border-radius:15px;
-padding:14px;
-margin:11px 0
-}
-.server-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-flex-wrap:wrap
-}
-.server h3{margin:0;font-size:16px}
-.tag{
-font-size:11px;
-padding:6px 9px;
-border-radius:20px;
-background:#16344a;
-color:#71ddff
-}
-.details{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:8px;
-margin-top:12px
-}
-.detail{
-background:#111f34;
-padding:9px;
-border-radius:9px;
-min-width:0
-}
-.detail small{
-display:block;
-color:#9aabc5;
-margin-bottom:5px
-}
-.detail code{
-direction:ltr;
-display:block;
-overflow-wrap:anywhere;
-color:#d9e8ff
-}
-.detail button{
-width:100%;
-margin-top:7px;
-padding:7px;
-font-size:12px
-}
-.hint{
-color:#9aabc5;
-font-size:12px;
-line-height:2
-}
-.empty{
-text-align:center;
-color:#9aabc5;
-padding:30px
-}
-.footer{
-text-align:center;
-padding:25px;
-color:#9aabc5
-}
-#toast{
-position:fixed;
-bottom:18px;
-left:50%;
-transform:translateX(-50%);
-background:#173c36;
-color:#b8ffe5;
-padding:11px 17px;
-border-radius:12px;
-display:none;
-z-index:99
-}
-@media(max-width:650px){
-.wrap{padding:10px}
-.stats{grid-template-columns:repeat(2,1fr)}
-.controls{grid-template-columns:1fr}
-.details{grid-template-columns:repeat(2,minmax(0,1fr))}
-.credentials{grid-template-columns:1fr}
-}
-</style>
-</head>
+URL = "https://www.vpngate.net/api/iphone/"
 
-<body>
-<div class="wrap">
+req = urllib.request.Request(
+    URL,
+    headers={"User-Agent": "Mozilla/5.0 VPNCLIENTPRO3"}
+)
 
-<header>
-<div class="brand">🚀 VPNCLIENTPRO3</div>
-<h1>سرورهای VPN Gate</h1>
-<p>لیست سرورهای عمومی VPN Gate</p>
-<a href="https://t.me/vpnclientpro3" target="_blank">
-📢 @vpnclientpro3
-</a>
-</header>
+with urllib.request.urlopen(req, timeout=60) as response:
+    raw = response.read().decode(
+        "utf-8-sig",
+        errors="replace"
+    )
 
-<!-- SSTP LOGIN -->
-<section class="panel">
-<h3>🔐 اطلاعات ورود SSTP</h3>
+lines = [
+    line for line in raw.splitlines()
+    if line.strip() and not line.startswith("*")
+]
 
-<div class="credentials">
+if not lines:
+    raise RuntimeError("VPN Gate returned an empty response")
 
-<div class="credential">
-<span>Username</span>
-<b>vpn</b>
-<button onclick="copyText('vpn','Username')">
-کپی
-</button>
-</div>
+header = lines[0].lstrip("#")
 
-<div class="credential">
-<span>Password</span>
-<b>vpn</b>
-<button onclick="copyText('vpn','Password')">
-کپی
-</button>
-</div>
+reader = csv.DictReader(
+    io.StringIO("\n".join([header] + lines[1:]))
+)
 
-</div>
 
-<p class="hint">
-نام کاربری و رمز عبور نمایشی SSTP هر دو vpn هستند.
-توجه: سرورهای TCP در VPN Gate لزوماً سرویس SSTP فعال ندارند.
-</p>
-</section>
+def decode_ovpn(value):
+    if not value:
+        return ""
 
-<!-- TABS -->
-<section class="panel">
-<div class="tabs">
+    try:
+        decoded = base64.b64decode(
+            value.strip(),
+            validate=False
+        )
 
-<button id="tabTCP"
-class="tab active"
-onclick="setProtocol('TCP')">
-🟢 TCP_SSTP
-</button>
+        return decoded.decode(
+            "utf-8",
+            errors="replace"
+        ).strip()
 
-<button id="tabUDP"
-class="tab"
-onclick="setProtocol('UDP')">
-🔵 UDP
-</button>
+    except Exception:
+        return ""
 
-</div>
 
-<p class="hint" id="protocolNote">
-سرورهای TCP در بخش TCP_SSTP نمایش داده می‌شوند.
-</p>
-</section>
+def extract_details(config, hostname):
+    host = hostname or ""
+    port = ""
+    protocol = "UDP"
 
-<!-- STATISTICS -->
-<section class="panel">
+    for line in config.splitlines():
+        line = line.strip()
 
-<div class="stats">
+        if not line:
+            continue
 
-<div class="stat">
-تعداد سرورها
-<strong id="total">۰</strong>
-</div>
+        if line.startswith("#") or line.startswith(";"):
+            continue
 
-<div class="stat">
-نمایش فعلی
-<strong id="shown">۰</strong>
-</div>
+        parts = line.split()
 
-<div class="stat">
-کشورها
-<strong id="countries">۰</strong>
-</div>
+        if parts[0].lower() == "remote" and len(parts) >= 3:
+            if not port:
+                host = parts[1]
+                port = parts[2]
 
-<div class="stat">
-آخرین بروزرسانی
-<strong id="updated">—</strong>
-</div>
+        elif parts[0].lower() == "proto" and len(parts) >= 2:
+            value = parts[1].lower()
 
-</div>
+            if "tcp" in value:
+                protocol = "TCP"
 
-<div class="controls">
+            elif "udp" in value:
+                protocol = "UDP"
 
-<input id="search"
-placeholder="جستجوی کشور، IP یا Host..."
-oninput="renderServers()">
+    return host, port, protocol
 
-<select id="countryFilter"
-onchange="renderServers()">
-<option value="">همه کشورها</option>
-</select>
 
-<select id="sortBy"
-onchange="renderServers()">
-<option value="score">مرتب‌سازی: امتیاز</option>
-<option value="speed">سرعت</option>
-<option value="ping">Ping</option>
-<option value="users">کاربران</option>
-</select>
+servers = []
 
-</div>
+for row in reader:
 
-<div class="actions">
+    if not row.get("HostName") or not row.get("IP"):
+        continue
 
-<button class="primary" onclick="loadServers()">
-↻ بروزرسانی
-</button>
+    config = decode_ovpn(
+        row.get("OpenVPN_ConfigData_Base64", "")
+    )
 
-<button onclick="copyAllVisible()">
-کپی همه سرورها
-</button>
+    host, port, protocol = extract_details(
+        config,
+        row.get("HostName", "")
+    )
 
-<button onclick="downloadAllTxt()">
-دانلود TXT
-</button>
+    server = dict(row)
 
-</div>
+    server["host"] = host
+    server["port"] = port
+    server["proto"] = protocol
+    server["ovpn"] = config
 
-<p class="hint">
-اطلاعات از فایل servers.json دریافت می‌شود.
-</p>
+    servers.append(server)
 
-</section>
 
-<section id="serverList"></section>
+if not servers:
+    raise RuntimeError("No valid servers found")
 
-<footer class="footer">
-VPNCLIENTPRO3 |
-<a href="https://t.me/vpnclientpro3">
-@vpnclientpro3
-</a>
-</footer>
 
-</div>
-
-<div id="toast"></div>
-
-<script>
-
-const JSON_URL="./servers.json";
-
-let allServers=[];
-let currentServers=[];
-let activeProtocol="TCP";
-
-const $=id=>document.getElementById(id);
-
-const fa=n=>Number(n||0).toLocaleString("fa-IR");
-
-function toast(msg){
-const t=$("toast");
-t.textContent=msg;
-t.style.display="block";
-clearTimeout(toast.timer);
-toast.timer=setTimeout(()=>{
-t.style.display="none";
-},2200);
+payload = {
+    "source": URL,
+    "updated_at": datetime.now(timezone.utc).isoformat(),
+    "count": len(servers),
+    "servers": servers
 }
 
-async function copyText(value,label="متن"){
-try{
-await navigator.clipboard.writeText(String(value??""));
-toast("✅ "+label+" کپی شد");
-}catch(e){
-const x=document.createElement("textarea");
-x.value=String(value??"");
-document.body.appendChild(x);
-x.select();
-document.execCommand("copy");
-x.remove();
-toast("✅ "+label+" کپی شد");
-}
-}
 
-function setProtocol(p){
-
-activeProtocol=p;
-
-$("tabTCP").classList.toggle("active",p==="TCP");
-$("tabUDP").classList.toggle("active",p==="UDP");
-
-$("protocolNote").textContent=
-p==="TCP"
-?"نمایش سرورهای TCP در بخش TCP_SSTP."
-:"نمایش سرورهای UDP.";
-
-renderServers();
-}
-
-async function loadServers(){
-
-try{
-
-const response=await fetch(
-JSON_URL+"?t="+Date.now(),
-{cache:"no-store"}
-);
-
-if(!response.ok) throw Error("Fetch failed");
-
-const data=await response.json();
-
-allServers=Array.isArray(data)
-?data
-:(data.servers||[]);
-
-$("updated").textContent=data.updated_at
-?new Date(data.updated_at).toLocaleString("fa-IR")
-:"—";
-
-populateCountryFilter();
-renderServers();
-
-toast("✅ سرورها بروزرسانی شدند");
-
-}catch(e){
-
-$("serverList").innerHTML=
-'<div class="panel empty">فایل servers.json دریافت نشد. ابتدا GitHub Actions را اجرا کنید.</div>';
-
-toast("خطا در دریافت اطلاعات");
-
-}
-
-}
-
-function populateCountryFilter(){
-
-const old=$("countryFilter").value;
-
-const countries=[
-...new Set(allServers.map(s=>s.CountryLong||"نامشخص"))
-].sort();
-
-$("countryFilter").innerHTML=
-'<option value="">همه کشورها</option>'+
-countries.map(c=>
-`<option value="${esc(c)}">${esc(c)}</option>`
-).join("");
-
-$("countryFilter").value=
-countries.includes(old)?old:"";
-
-}
-
-function esc(s){
-
-return String(s??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c]));
-
-}
-
-function jsq(v){
-
-return String(v??"")
-.replace(/\\/g,"\\\\")
-.replace(/'/g,"\\'")
-.replace(/\n/g,"");
-
-}
-
-function getFilteredServers(){
-
-const q=$("search").value.trim().toLowerCase();
-const country=$("countryFilter").value;
-
-let list=allServers.filter(s=>
-(s.proto||"TCP").toUpperCase()===activeProtocol
-);
-
-if(country){
-list=list.filter(s=>
-(s.CountryLong||"نامشخص")===country
-);
-}
-
-if(q){
-list=list.filter(s=>
-[
-s.IP,
-s.host,
-s.HostName,
-s.CountryLong,
-s.OperatorMessage
-].join(" ").toLowerCase().includes(q)
-);
-}
-
-const sort=$("sortBy").value;
-
-const field=
-sort==="speed"?"Speed":
-sort==="ping"?"Ping":
-sort==="users"?"NumVpnSessions":
-"Score";
-
-list.sort((a,b)=>
-Number(b[field]||0)-Number(a[field]||0)
-);
-
-return list;
-
-}
-
-function speed(v){
-
-const n=Number(v||0);
-
-return n
-?(n/1000000).toFixed(1)+" Mbps"
-:"—";
-
-}
-
-function card(s,i){
-
-const ip=s.IP||"";
-const host=s.host||s.HostName||ip;
-const port=s.port||"";
-const country=s.CountryLong||"نامشخص";
-
-const ipport=ip+":"+port;
-const hostport=host+":"+port;
-
-return `
-
-<article class="server">
-
-<div class="server-head">
-
-<h3>🌐 ${esc(country)} · ${esc(ip)}</h3>
-
-<span class="tag">
-${esc(s.proto)} · VPN Gate
-</span>
-
-</div>
-
-<div class="details">
-
-<div class="detail">
-<small>IP</small>
-<code>${esc(ip)}</code>
-<button onclick="copyText('${jsq(ip)}','IP')">
-کپی IP
-</button>
-</div>
-
-<div class="detail">
-<small>Host</small>
-<code>${esc(host)}</code>
-<button onclick="copyText('${jsq(host)}','Host')">
-کپی Host
-</button>
-</div>
-
-<div class="detail">
-<small>Port</small>
-<code>${esc(port)}</code>
-<button onclick="copyText('${jsq(port)}','Port')">
-کپی Port
-</button>
-</div>
-
-<div class="detail">
-<small>IP:Port</small>
-<code>${esc(ipport)}</code>
-<button onclick="copyText('${jsq(ipport)}','IP:Port')">
-کپی IP:Port
-</button>
-</div>
-
-<div class="detail">
-<small>Host:Port</small>
-<code>${esc(hostport)}</code>
-<button onclick="copyText('${jsq(hostport)}','Host:Port')">
-کپی Host:Port
-</button>
-</div>
-
-<div class="detail">
-<small>Ping / سرعت</small>
-<code>${fa(s.Ping)} ms / ${speed(s.Speed)}</code>
-</div>
-
-</div>
-
-<div class="server-actions">
-
-<button onclick="downloadOvpn(${i})">
-دانلود کانفیگ OVPN
-</button>
-
-</div>
-
-<p class="hint">
-کاربران: ${fa(s.NumVpnSessions)}
-· امتیاز: ${fa(s.Score)}
-</p>
-
-</article>
-
-`;
-
-}
-
-function renderServers(){
-
-currentServers=getFilteredServers();
-
-$("total").textContent=fa(
-allServers.filter(s=>
-(s.proto||"TCP").toUpperCase()===activeProtocol
-).length
-);
-
-$("shown").textContent=fa(currentServers.length);
-
-$("countries").textContent=fa(
-new Set(currentServers.map(s=>s.CountryLong)).size
-);
-
-$("serverList").innerHTML=currentServers.length
-?currentServers.map(card).join("")
-:'<div class="panel empty">در این بخش سروری پیدا نشد.</div>';
-
-}
-
-function downloadBlob(content,name){
-
-const a=document.createElement("a");
-
-const url=URL.createObjectURL(
-new Blob([content],{type:"text/plain;charset=utf-8"})
-);
-
-a.href=url;
-a.download=name;
-a.click();
-
-URL.revokeObjectURL(url);
-
-}
-
-function downloadOvpn(i){
-
-const s=currentServers[i];
-
-if(!s||!s.ovpn){
-toast("کانفیگ OVPN موجود نیست");
-return;
-}
-
-downloadBlob(
-s.ovpn,
-"VPNCLIENTPRO3-"+(s.IP||"server")+".ovpn"
-);
-
-}
-
-function copyAllVisible(){
-
-const text=currentServers.map(s=>
-`${s.CountryLong}
-IP: ${s.IP}
-Host: ${s.host||s.HostName}
-Port: ${s.port}
-IP:Port: ${s.IP}:${s.port}
-Host:Port: ${(s.host||s.HostName)}:${s.port}
-Protocol: ${s.proto}`
-).join("\n\n------------------\n\n");
-
-if(text) copyText(text,"همه سرورها");
-else toast("سروری وجود ندارد");
-
-}
-
-function downloadAllTxt(){
-
-const text=currentServers.map(s=>
-`${s.CountryLong}
-IP: ${s.IP}
-Host: ${s.host||s.HostName}
-Port: ${s.port}
-IP:Port: ${s.IP}:${s.port}
-Host:Port: ${(s.host||s.HostName)}:${s.port}
-Protocol: ${s.proto}`
-).join("\n\n------------------\n\n");
-
-downloadBlob(
-text,
-"VPNCLIENTPRO3-"+activeProtocol+".txt"
-);
-
-}
-
-loadServers();
-
-setInterval(loadServers,300000);
-
-</script>
-
-</body>
-</html>
+Path("servers.json").write_text(
+    json.dumps(
+        payload,
+        ensure_ascii=False,
+        indent=2
+    ),
+    encoding="utf-8"
+)
+
+
+downloadable = sum(
+    1 for server in servers
+    if server["ovpn"]
+)
+
+print("SUCCESS: VPN Gate servers updated")
+print(f"Total servers: {len(servers)}")
+print(f"Servers with OVPN: {downloadable}")
+print(f"Servers without OVPN: {len(servers) - downloadable}")
